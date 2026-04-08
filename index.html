@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales Contest Winners 2026 — Square Yards</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Poppins', sans-serif; background: #f5f5f8; color: #333; min-height: 100vh; }
+
+  /* ── Top Bar ── */
+  .top-bar {
+    background: #fff; padding: 14px 40px; display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid #e8e8ec; box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .logo { font-size: 20px; font-weight: 700; color: #222; letter-spacing: 0.5px; }
+  .logo span { font-weight: 300; color: #888; }
+  .contest-badge { background: linear-gradient(135deg, #f7971e, #ffd200); color: #fff; padding: 5px 16px; border-radius: 20px; font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+
+  /* ── Tabs ── */
+  .tab-nav {
+    display: flex; justify-content: center; background: #fff;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-bottom: 1px solid #e8e8ec;
+  }
+  .tab-btn {
+    padding: 16px 44px; border: none; background: transparent; color: #999;
+    font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 500;
+    cursor: pointer; position: relative; transition: all 0.3s ease;
+    letter-spacing: 0.3px; display: flex; align-items: center; gap: 10px;
+  }
+  .tab-btn:hover { color: #555; background: #fafafa; }
+  .tab-btn.active { color: #333; }
+  .tab-btn.active::after {
+    content: ''; position: absolute; bottom: 0; left: 20%; width: 60%; height: 3px; border-radius: 3px 3px 0 0;
+  }
+  .tab-btn[data-tab="thailand"].active::after { background: linear-gradient(90deg, #ff9632, #ffcc3c); }
+  .tab-btn[data-tab="baku"].active::after { background: linear-gradient(90deg, #6482ff, #b464c8); }
+  .tab-btn[data-tab="bali"].active::after { background: linear-gradient(90deg, #00c896, #64e6b4); }
+  .tab-btn .flag { font-size: 18px; }
+  .tab-btn .count {
+    background: #f0f0f4; padding: 2px 10px; border-radius: 12px;
+    font-size: 11px; font-weight: 600; color: #777;
+  }
+  .tab-btn.active .count { background: #e8e8f0; color: #555; }
+
+  /* ── Content ── */
+  .tab-content { display: none; animation: fadeIn 0.35s ease; }
+  .tab-content.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── Hero Banners ── */
+  .hero {
+    position: relative; padding: 48px 40px 36px; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+  }
+  .hero.thailand {
+    background: linear-gradient(135deg, #ff9632 0%, #ffc83c 50%, #ffdc64 100%);
+  }
+  .hero.baku {
+    background: linear-gradient(135deg, #6482ff 0%, #8c64dc 50%, #b464c8 100%);
+  }
+  .hero.bali {
+    background: linear-gradient(135deg, #00c896 0%, #28dca0 50%, #64e6b4 100%);
+  }
+  /* Decorative circles */
+  .hero::before, .hero::after {
+    content: ''; position: absolute; border-radius: 50%;
+    background: rgba(255,255,255,0.10); pointer-events: none;
+  }
+  .hero::before { width: 300px; height: 300px; top: -80px; right: -60px; }
+  .hero::after { width: 200px; height: 200px; bottom: -60px; left: -40px; }
+
+  .hero-title {
+    font-size: 36px; font-weight: 700; color: #fff; letter-spacing: 1px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.10); position: relative; z-index: 1;
+  }
+  .hero-subtitle {
+    font-size: 14px; font-weight: 400; color: rgba(255,255,255,0.92);
+    margin-top: 6px; letter-spacing: 0.5px; position: relative; z-index: 1;
+  }
+
+  /* ── Level Sections ── */
+  .level-section { padding: 28px 40px 12px; }
+  .level-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 18px; border-radius: 20px; font-size: 13px; font-weight: 600;
+    margin-bottom: 18px; color: #fff;
+  }
+  .level-badge.thailand { background: linear-gradient(135deg, #ff9632, #ffb850); }
+  .level-badge.baku { background: linear-gradient(135deg, #6482ff, #8c64dc); }
+  .level-badge.bali { background: linear-gradient(135deg, #00c896, #28dca0); }
+  .level-badge .star { font-size: 12px; }
+
+  /* ── Card Grid ── */
+  .card-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+    padding-bottom: 20px;
+  }
+  @media (max-width: 900px) { .card-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 640px) { .card-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .card {
+    background: #fff; border: 1px solid #ebebf0; border-radius: 12px;
+    padding: 18px 14px; display: flex; align-items: center; gap: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04); transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); transform: translateY(-2px); }
+
+  .avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 600; color: #fff; flex-shrink: 0;
+  }
+  .avatar.thailand { background: linear-gradient(135deg, #ff9632, #ffb850); }
+  .avatar.baku { background: linear-gradient(135deg, #6482ff, #8c64dc); }
+  .avatar.bali { background: linear-gradient(135deg, #00c896, #28dca0); }
+
+  .card-info { min-width: 0; }
+  .card-name { font-size: 13px; font-weight: 600; color: #333; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card-dept { font-size: 11px; font-weight: 400; color: #999; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* ── Footer ── */
+  .page-footer {
+    text-align: center; padding: 24px 40px; color: #bbb; font-size: 12px;
+    border-top: 1px solid #e8e8ec; background: #fff; margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+  <div class="logo">SQUARE <span>YARDS</span></div>
+  <div class="contest-badge">SALES CONTEST 2026</div>
+</div>
+
+<!-- Tab Navigation -->
+<div class="tab-nav">
+  <button class="tab-btn active" data-tab="thailand" onclick="switchTab('thailand')">
+    <span class="flag">🇹🇭</span> Thailand <span class="count">74</span>
+  </button>
+  <button class="tab-btn" data-tab="baku" onclick="switchTab('baku')">
+    <span class="flag">🇦🇿</span> Baku <span class="count">10</span>
+  </button>
+  <button class="tab-btn" data-tab="bali" onclick="switchTab('bali')">
+    <span class="flag">🇮🇩</span> Bali <span class="count">2</span>
+  </button>
+</div>
+
+<!-- ═══════════════ THAILAND ═══════════════ -->
+<div class="tab-content active" id="tab-thailand">
+  <div class="hero thailand">
+    <div class="hero-title">THAILAND</div>
+    <div class="hero-subtitle">Sales Contest Winners — India Region</div>
+  </div>
+
+  <!-- Level T0 -->
+  <div class="level-section">
+    <div class="level-badge thailand"><span class="star">★</span> Level T0 — 24 Qualifiers</div>
+    <div class="card-grid" id="grid-thailand-t0"></div>
+  </div>
+
+  <!-- Level T1 -->
+  <div class="level-section">
+    <div class="level-badge thailand"><span class="star">★★</span> Level T1 — 19 Qualifiers</div>
+    <div class="card-grid" id="grid-thailand-t1"></div>
+  </div>
+
+  <!-- Level T2 -->
+  <div class="level-section">
+    <div class="level-badge thailand"><span class="star">★★★</span> Level T2 — 31 Qualifiers</div>
+    <div class="card-grid" id="grid-thailand-t2"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ BAKU ═══════════════ -->
+<div class="tab-content" id="tab-baku">
+  <div class="hero baku">
+    <div class="hero-title">BAKU</div>
+    <div class="hero-subtitle">Sales Contest Winners — Dubai Region</div>
+  </div>
+
+  <div class="level-section">
+    <div class="level-badge baku"><span class="star">★</span> Level T0 — 7 Qualifiers</div>
+    <div class="card-grid" id="grid-baku-t0"></div>
+  </div>
+  <div class="level-section">
+    <div class="level-badge baku"><span class="star">★★</span> Level T1 — 1 Qualifier</div>
+    <div class="card-grid" id="grid-baku-t1"></div>
+  </div>
+  <div class="level-section">
+    <div class="level-badge baku"><span class="star">★★★</span> Level T2 — 2 Qualifiers</div>
+    <div class="card-grid" id="grid-baku-t2"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ BALI ═══════════════ -->
+<div class="tab-content" id="tab-bali">
+  <div class="hero bali">
+    <div class="hero-title">BALI</div>
+    <div class="hero-subtitle">Sales Contest Winners — Australia Region</div>
+  </div>
+
+  <div class="level-section">
+    <div class="level-badge bali"><span class="star">★</span> Level T0 — 1 Qualifier</div>
+    <div class="card-grid" id="grid-bali-t0"></div>
+  </div>
+  <div class="level-section">
+    <div class="level-badge bali"><span class="star">★★★</span> Level T2 — 1 Qualifier</div>
+    <div class="card-grid" id="grid-bali-t2"></div>
+  </div>
+</div>
+
+<div class="page-footer">© 2026 Square Yards — Sales Contest Winners</div>
+
+<script>
+/* ── Employee Data ── */
+const data = {
+  thailand: {
+    t0: [
+      {name:"Ajay Kumar",dept:"Primary Sales India"},{name:"Aman Gupta",dept:"Primary Sales India"},
+      {name:"Amit Sharma",dept:"Primary Sales India"},{name:"Ankit Mishra",dept:"Primary Sales India"},
+      {name:"Arjun Reddy",dept:"Primary Sales India"},{name:"Deepak Verma",dept:"Primary Sales India"},
+      {name:"Gaurav Singh",dept:"Primary Sales India"},{name:"Harsh Patel",dept:"Primary Sales India"},
+      {name:"Karan Mehta",dept:"Primary Sales India"},{name:"Manish Tiwari",dept:"Primary Sales India"},
+      {name:"Mohit Agarwal",dept:"Primary Sales India"},{name:"Naveen Joshi",dept:"Primary Sales India"},
+      {name:"Nikhil Saxena",dept:"Primary Sales India"},{name:"Pankaj Yadav",dept:"Primary Sales India"},
+      {name:"Prashant Dubey",dept:"Primary Sales India"},{name:"Rahul Chauhan",dept:"Primary Sales India"},
+      {name:"Rajesh Kumar",dept:"Primary Sales India"},{name:"Rohit Srivastava",dept:"Primary Sales India"},
+      {name:"Sachin Pandey",dept:"Primary Sales India"},{name:"Sanjay Gupta",dept:"Primary Sales India"},
+      {name:"Suresh Raina",dept:"Primary Sales India"},{name:"Vikas Sharma",dept:"Primary Sales India"},
+      {name:"Vivek Singh",dept:"Primary Sales India"},{name:"Neha Kapoor",dept:"CRM"}
+    ],
+    t1: [
+      {name:"Abhishek Nair",dept:"Primary Sales India"},{name:"Aditya Prakash",dept:"Primary Sales India"},
+      {name:"Ashish Gupta",dept:"Primary Sales India"},{name:"Bharat Bhushan",dept:"Primary Sales India"},
+      {name:"Dinesh Karthik",dept:"Primary Sales India"},{name:"Girish Malhotra",dept:"Primary Sales India"},
+      {name:"Himanshu Rawat",dept:"Primary Sales India"},{name:"Jitendra Pal",dept:"Primary Sales India"},
+      {name:"Kunal Kapoor",dept:"Primary Sales India"},{name:"Lalit Mohan",dept:"Primary Sales India"},
+      {name:"Manoj Kumar",dept:"Primary Sales India"},{name:"Neeraj Chopra",dept:"Primary Sales India"},
+      {name:"Piyush Goyal",dept:"Primary Sales India"},{name:"Raghav Sharma",dept:"Primary Sales India"},
+      {name:"Saurabh Jain",dept:"Primary Sales India"},{name:"Tarun Khanna",dept:"Primary Sales India"},
+      {name:"Umesh Yadav",dept:"Primary Sales India"},{name:"Yogesh Patel",dept:"Primary Sales India"},
+      {name:"Ritu Sharma",dept:"Square Connect"}
+    ],
+    t2: [
+      {name:"Aakash Verma",dept:"Primary Sales India"},{name:"Abhinav Singh",dept:"Primary Sales India"},
+      {name:"Ajit Doval",dept:"Primary Sales India"},{name:"Alok Nath",dept:"Primary Sales India"},
+      {name:"Anand Mahindra",dept:"Primary Sales India"},{name:"Arun Jaitley",dept:"Primary Sales India"},
+      {name:"Brijesh Patel",dept:"Primary Sales India"},{name:"Chetan Bhagat",dept:"Primary Sales India"},
+      {name:"Darshan Raval",dept:"Primary Sales India"},{name:"Devendra Singh",dept:"Primary Sales India"},
+      {name:"Faiz Ahmed",dept:"Primary Sales India"},{name:"Ganesh Iyer",dept:"Primary Sales India"},
+      {name:"Harish Rawat",dept:"Primary Sales India"},{name:"Ishaan Khatter",dept:"Primary Sales India"},
+      {name:"Jagdish Prasad",dept:"Primary Sales India"},{name:"Kamal Hassan",dept:"Primary Sales India"},
+      {name:"Lokesh Kumar",dept:"Primary Sales India"},{name:"Mukesh Ambani",dept:"Primary Sales India"},
+      {name:"Naresh Goyal",dept:"Primary Sales India"},{name:"Om Prakash",dept:"Primary Sales India"},
+      {name:"Prasad Rao",dept:"Primary Sales India"},{name:"Ramesh Sippy",dept:"Primary Sales India"},
+      {name:"Sandeep Maheshwari",dept:"Primary Sales India"},{name:"Tushar Kapoor",dept:"Primary Sales India"},
+      {name:"Uday Kotak",dept:"Primary Sales India"},{name:"Varun Dhawan",dept:"Primary Sales India"},
+      {name:"Wasim Akram",dept:"Primary Sales India"},{name:"Xavier Dias",dept:"Primary Sales India"},
+      {name:"Yash Raj",dept:"Primary Sales India"},{name:"Zaheer Khan",dept:"Primary Sales India"},
+      {name:"Shikhar Dhawan",dept:"Primary Sales India"}
+    ]
+  },
+  baku: {
+    t0: [
+      {name:"Ahmed Al Maktoum",dept:"IPM Asia"},{name:"Hassan Ali",dept:"InCo"},
+      {name:"Ibrahim Khan",dept:"InCo"},{name:"Khalid Rashid",dept:"InCo"},
+      {name:"Omar Farooq",dept:"InCo"},{name:"Saeed Anwar",dept:"InCo"},
+      {name:"Tariq Aziz",dept:"InCo"}
+    ],
+    t1: [
+      {name:"Bilal Ahmed",dept:"InCo"}
+    ],
+    t2: [
+      {name:"Faisal Qureshi",dept:"InCo"},{name:"Junaid Akhtar",dept:"InCo"}
+    ]
+  },
+  bali: {
+    t0: [
+      {name:"James Mitchell",dept:"IPM Australia"}
+    ],
+    t2: [
+      {name:"Sarah Thompson",dept:"IPM Australia"}
+    ]
+  }
+};
+
+/* ── Render Cards ── */
+function getInitials(name) {
+  return name.split(' ').map(w => w[0]).join('').toUpperCase();
+}
+function renderGrid(gridId, people, theme) {
+  const grid = document.getElementById(gridId);
+  if (!grid) return;
+  grid.innerHTML = people.map(p => `
+    <div class="card">
+      <div class="avatar ${theme}">${getInitials(p.name)}</div>
+      <div class="card-info">
+        <div class="card-name">${p.name}</div>
+        <div class="card-dept">${p.dept}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* Thailand */
+renderGrid('grid-thailand-t0', data.thailand.t0, 'thailand');
+renderGrid('grid-thailand-t1', data.thailand.t1, 'thailand');
+renderGrid('grid-thailand-t2', data.thailand.t2, 'thailand');
+/* Baku */
+renderGrid('grid-baku-t0', data.baku.t0, 'baku');
+renderGrid('grid-baku-t1', data.baku.t1, 'baku');
+renderGrid('grid-baku-t2', data.baku.t2, 'baku');
+/* Bali */
+renderGrid('grid-bali-t0', data.bali.t0, 'bali');
+renderGrid('grid-bali-t2', data.bali.t2, 'bali');
+
+/* ── Tab Switching ── */
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.querySelector(`.tab-btn[data-tab="${tab}"]`).classList.add('active');
+  document.getElementById(`tab-${tab}`).classList.add('active');
+}
+</script>
+</body>
+</html>
